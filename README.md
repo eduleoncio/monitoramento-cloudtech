@@ -17,7 +17,7 @@ A API inicia em `http://localhost:8080`. Para compilar, executar testes e gerar 
 | Método | Rota | Uso |
 |---|---|---|
 | GET | `/` | Boas-vindas |
-| GET | `/status` | Saúde da aplicação (Railway health check) |
+| GET | `/status` | Saúde da aplicação (Render health check) |
 | GET | `/versao` | Versão publicada |
 | GET | `/maquinas` | Lista máquinas |
 | GET | `/maquinas/{id}` | Consulta máquina |
@@ -52,9 +52,9 @@ Exemplos JSON:
 
 ## CI e publicação
 
-O workflow `.github/workflows/pipeline.yml` executa `mvn verify` em push para `main`/`develop` e em pull request para `main`; também publica o JAR como artefato da execução. O `Dockerfile` e `railway.json` permitem criar um serviço Railway a partir do repositório. A aplicação respeita a variável de ambiente `PORT` e usa `/status` como health check.
+O workflow `.github/workflows/pipeline.yml` executa `mvn verify` em push para `main`/`develop` e em pull request para `main`; também publica o JAR como artefato da execução. O `Dockerfile` e `render.yaml` permitem criar um serviço Docker no Render a partir do repositório. A aplicação respeita a variável de ambiente `PORT` e usa `/status` como health check.
 
-Para publicar: envie este projeto para um repositório GitHub, conecte o repositório no Railway e aguarde a construção via Dockerfile. Depois, use a URL gerada para validar `/status`, `/maquinas`, `/producao`, `/livros` e `/documentacao`. O Railway e o GitHub requerem contas e permissões do aluno; este workspace não está conectado a um remoto.
+Para publicar: envie este projeto para um repositório GitHub, crie um Blueprint no Render selecionando esse repositório e aplique a configuração de `render.yaml` (ou crie um Web Service com runtime Docker e Dockerfile na raiz). Após o deploy, use a URL gerada para validar `/status`, `/maquinas`, `/producao`, `/livros` e `/documentacao`. O Render e o GitHub requerem contas e permissões do aluno.
 
 ## Roteiro de versionamento sugerido
 
@@ -72,4 +72,4 @@ Crie `main` e `develop`; desenvolva funcionalidades em branches como `feature/ma
 
 ## Relatório de evidências a completar
 
-Inclua o link do repositório e da aplicação Railway; prints reais do histórico de commits, branches/PRs, testes, execução verde do GitHub Actions, chamadas GET/POST/PUT/DELETE no Thunder Client e `/status` na URL publicada. Para a apresentação oral, explique o fluxo: commit/push → CI compila e testa → revisão/merge → Railway constrói a imagem e publica → health check valida `/status`. Não insira capturas simuladas: elas devem ser obtidas após publicar usando suas contas.
+Inclua o link do repositório e da aplicação Render; prints reais do histórico de commits, branches/PRs, testes, execução verde do GitHub Actions, chamadas GET/POST/PUT/DELETE no Thunder Client e `/status` na URL publicada. Para a apresentação oral, explique o fluxo: commit/push → CI compila e testa → revisão/merge → Render constrói a imagem e publica → health check valida `/status`. Não insira capturas simuladas: elas devem ser obtidas após publicar usando suas contas.
