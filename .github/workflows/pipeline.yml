@@ -51,7 +51,7 @@ jobs:
           done
 
       - name: 8. Salvar o JAR como artefato
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: monitoramento-cloudtech
           path: target/monitoramento-cloudtech-1.0.0.jar
