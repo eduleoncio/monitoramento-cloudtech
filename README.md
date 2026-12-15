@@ -17,7 +17,7 @@ A API inicia em `http://localhost:8080`. Para compilar, executar testes e gerar 
 | Método | Rota | Uso |
 |---|---|---|
 | GET | `/` | Boas-vindas |
-| GET | `/status` | Saúde da aplicação (Render health check) |
+| GET | `/status` | Status da aplicação (health check do Render) |
 | GET | `/versao` | Versão publicada |
 | GET | `/maquinas` | Lista máquinas |
 | GET | `/maquinas/{id}` | Consulta máquina |
@@ -25,11 +25,13 @@ A API inicia em `http://localhost:8080`. Para compilar, executar testes e gerar 
 | PUT | `/maquinas/{id}` | Atualiza máquina |
 | DELETE | `/maquinas/{id}` | Exclui máquina; retorna 204 |
 | GET | `/producao?maquinaId=1` | Consulta registros de produção (filtro opcional) |
+| GET | `/maquinas/{id}/historico` | Histórico de produção e consumo da máquina (totais + registros) |
 | POST | `/producao` | Registra produção; retorna 201 |
 | GET | `/livros` | Lista livros |
 | GET | `/livros/{id}` | Consulta livro |
 | POST | `/livros/cadastrar` | Cadastra livro; retorna 201 |
 | PUT | `/livros/alterar/{id}` | Atualiza livro |
+| DELETE | `/livros/{id}` | Exclui livro; retorna 204 |
 | GET | `/documentacao` | Lista rotas disponíveis |
 
 Exemplos JSON:
@@ -39,26 +41,58 @@ Exemplos JSON:
 ```
 
 ```json
-{"maquinaId":1,"consumoKw":12.5,"horarioAcionamento":"08:30:00","pecasProduzidas":150}
+{"maquinaId":1,"consumoKw":12.5,"horarioAcionamento":"08:30","pecasProduzidas":150}
 ```
 
 ```json
 {"titulo":"Introdução à Programação","autor":"João Silva","editora":"Tech Books","ano":2022,"categoria":"Tecnologia","status":"Disponível"}
 ```
 
-## Testes
+## Testes automatizados
 
-`mvn test` executa testes de integração com JUnit 5 e MockMvc para páginas, status, operações CRUD, produção, documentação e códigos HTTP.
+`mvn test` executa 18 testes com JUnit 5 e MockMvc, separados em três classes:
 
-## CI e publicação
+- `AplicacaoControllerTest`: `/`, `/status`, `/versao` e `/documentacao`;
+- `MaquinaControllerTest`: cadastro, listagem, alteração e exclusão de máquinas, registro de produção e histórico;
+- `LivroControllerTest`: cadastro, listagem, consulta por ID, alteração, exclusão e 404 para ID inexistente.
 
-O workflow `.github/workflows/pipeline.yml` executa `mvn verify` em push para `main`/`develop` e em pull request para `main`; também publica o JAR como artefato da execução. O `Dockerfile` e `render.yaml` permitem criar um serviço Docker no Render a partir do repositório. A aplicação respeita a variável de ambiente `PORT` e usa `/status` como health check.
+## Testes manuais (Thunder Client)
 
-Para publicar: envie este projeto para um repositório GitHub, crie um Blueprint no Render selecionando esse repositório e aplique a configuração de `render.yaml` (ou crie um Web Service com runtime Docker e Dockerfile na raiz). Após o deploy, use a URL gerada para validar `/status`, `/maquinas`, `/producao`, `/livros` e `/documentacao`. O Render e o GitHub requerem contas e permissões do aluno.
+A pasta `thunder-client/` tem duas coleções prontas (formato Postman, que o Thunder Client importa):
 
-## Roteiro de versionamento sugerido
+- `CloudTech-Local.postman_collection.json`: `http://localhost:8080`;
+- `CloudTech-Render.postman_collection.json`: URL publicada no Render.
 
-Crie `main` e `develop`; desenvolva funcionalidades em branches como `feature/maquinas`, `feature/livros` e `feature/ci`, abrindo pull requests para `develop` e depois para `main`. Use commits objetivos, por exemplo `feat: adiciona cadastro de máquinas` e `test: cobre endpoints da biblioteca`.
+No VS Code: Thunder Client → Collections → menu (☰) → **Import** → escolha o arquivo. Execute as requisições na ordem (01 a 18).
+
+## CI/CD (GitHub Actions)
+
+O workflow `.github/workflows/pipeline.yml` roda em todo push e pull request para `main` e `develop`:
+
+1. baixa o código-fonte;
+2. configura o Java 17;
+3. instala as dependências com Maven;
+4. compila a aplicação;
+5. executa os testes JUnit 5 + MockMvc;
+6. gera o arquivo JAR;
+7. mostra um resumo dos testes na página da execução;
+8. salva o JAR como artefato.
+
+Em push na `main`, o job **Deploy no Render** só roda se o build e os testes passarem. Ele dispara o deploy (secret opcional `RENDER_DEPLOY_HOOK`) e confere se `/status` responde `online` em produção.
+
+## Deploy (Render)
+
+URL pública: https://monitoramento-cloudtech.onrender.com
+
+O enunciado pede a Railway, mas os créditos gratuitos da conta acabaram. Por isso a publicação foi feita no Render, que oferece o mesmo fluxo: conecta o repositório do GitHub, constrói a imagem pelo `Dockerfile` e publica automaticamente a cada push na `main`. O `render.yaml` define o serviço Docker e usa `/status` como health check. A porta vem da variável de ambiente `PORT` (`server.port=${PORT:8080}` no `application.properties`).
+
+Observação: o plano gratuito "dorme" após um tempo sem acesso, e a primeira requisição pode levar cerca de 1 minuto. Os dados ficam em memória e são apagados a cada reinício ou deploy.
+
+## Estrutura de branches
+
+- `main`: versão publicada;
+- `develop`: integração;
+- `feature/*`: uma branch por funcionalidade (`feature/melhorias-api`, `feature/testes`, `feature/pipeline-cicd`, `feature/documentacao`, `feature/relatorio-evidencias`), integradas em `develop` por merge/pull request e depois em `main`.
 
 ## Respostas para o relatório
 
@@ -69,7 +103,3 @@ Crie `main` e `develop`; desenvolva funcionalidades em branches como `feature/ma
 5. **Monitoramento:** health checks e métricas ajudam a detectar indisponibilidade e degradação para orientar recuperação.
 6. **Riscos do deploy manual:** erro humano, versões divergentes, falhas difíceis de reproduzir, demora e pouca rastreabilidade.
 7. **Próxima versão DevOps:** persistência PostgreSQL, deploy automatizado com aprovação, métricas/logs/alertas, análise de segurança e testes de carga.
-
-## Relatório de evidências a completar
-
-Inclua o link do repositório e da aplicação Render; prints reais do histórico de commits, branches/PRs, testes, execução verde do GitHub Actions, chamadas GET/POST/PUT/DELETE no Thunder Client e `/status` na URL publicada. Para a apresentação oral, explique o fluxo: commit/push → CI compila e testa → revisão/merge → Render constrói a imagem e publica → health check valida `/status`. Não insira capturas simuladas: elas devem ser obtidas após publicar usando suas contas.
