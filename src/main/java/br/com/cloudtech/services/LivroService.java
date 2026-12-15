@@ -20,4 +20,5 @@ public class LivroService {
         var item = new Livro(id, entrada.titulo(), entrada.autor(), entrada.editora(), entrada.ano(), entrada.categoria(), entrada.status());
         livros.put(id, item); return Optional.of(item);
     }
+    public synchronized boolean excluir(long id) { return livros.remove(id) != null; }
 }
