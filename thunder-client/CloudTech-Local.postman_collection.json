@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "CloudTech API - Local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - GET Página inicial",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/"
+        }
+      }
+    },
+    {
+      "name": "02 - GET Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/status"
+        }
+      }
+    },
+    {
+      "name": "03 - GET Versão",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/versao"
+        }
+      }
+    },
+    {
+      "name": "04 - GET Documentação",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/documentacao"
+        }
+      }
+    },
+    {
+      "name": "05 - POST Cadastrar máquina",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/maquinas/cadastro"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Máquina CNC 01\",\n  \"tipo\": \"CNC\",\n  \"setor\": \"Usinagem\",\n  \"status\": \"em operação\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06 - GET Listar máquinas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/maquinas"
+        }
+      }
+    },
+    {
+      "name": "07 - GET Máquina por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/maquinas/1"
+        }
+      }
+    },
+    {
+      "name": "08 - PUT Alterar máquina",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/maquinas/1"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Máquina CNC 01\",\n  \"tipo\": \"CNC\",\n  \"setor\": \"Usinagem\",\n  \"status\": \"em manutenção\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09 - POST Registrar produção",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/producao"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maquinaId\": 1,\n  \"consumoKw\": 12.5,\n  \"horarioAcionamento\": \"08:30\",\n  \"pecasProduzidas\": 150\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 - GET Consultar produção",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/producao"
+        }
+      }
+    },
+    {
+      "name": "11 - GET Histórico da máquina",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/maquinas/1/historico"
+        }
+      }
+    },
+    {
+      "name": "12 - POST Cadastrar livro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/livros/cadastrar"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Banco de Dados para Iniciantes\",\n  \"autor\": \"Maria Souza\",\n  \"editora\": \"EduTech\",\n  \"ano\": 2023,\n  \"categoria\": \"Informática\",\n  \"status\": \"Disponível\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "13 - GET Listar livros",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/livros"
+        }
+      }
+    },
+    {
+      "name": "14 - GET Livro por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/livros/1"
+        }
+      }
+    },
+    {
+      "name": "15 - PUT Alterar livro",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/livros/alterar/1"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Banco de Dados Essencial\",\n  \"autor\": \"Maria Souza\",\n  \"editora\": \"EduTech\",\n  \"ano\": 2024,\n  \"categoria\": \"Banco de Dados\",\n  \"status\": \"Emprestado\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "16 - GET Livro inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/livros/999"
+        }
+      }
+    },
+    {
+      "name": "17 - DELETE Excluir livro",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/livros/1"
+        }
+      }
+    },
+    {
+      "name": "18 - DELETE Excluir máquina",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/maquinas/1"
+        }
+      }
+    }
+  ]
+}
